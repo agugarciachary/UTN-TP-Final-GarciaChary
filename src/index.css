@@ -968,3 +968,29 @@ button.quick-item {
 .reproduciendo .player-play {
   margin-top: 8px;
 }
+
+.reproduciendo {
+  padding-top: 16px;
+}
+
+@media (max-width: 480px) {
+  .reproduciendo {
+    padding-top: 12px;
+  }
+
+  .reproduciendo-portada {
+    width: 110px;
+    padding: 8px;
+    font-size: 0.8rem;
+  }
+
+  .reproduciendo h1 {
+    margin: 8px 0 0;
+    font-size: 1.3rem;
+  }
+
+  .reproduciendo-artista,
+  .reproduciendo-duracion {
+    font-size: 0.9rem;
+  }
+}
