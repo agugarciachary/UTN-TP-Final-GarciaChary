@@ -428,7 +428,7 @@ body {
 .app-shell {
   display: flex;
   flex-direction: column;
-  height: 100dvh;
+  height: 100vh;
   background: #000;
 }
 
@@ -742,4 +742,69 @@ body {
 
 .favoritas {
   margin-top: 32px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.chip {
+  min-height: 44px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 999px;
+  background: #2a2a2a;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.chip:hover {
+  background: #3a3a3a;
+}
+
+.chip-activo {
+  background: #fff;
+  color: #000;
+}
+
+.otro-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 16px;
+}
+
+.otro-card {
+  background: #181818;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.otro-cover {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: flex-end;
+  padding: 12px;
+  border-radius: 6px;
+  color: #fff;
+  font-weight: 700;
+  background-image: linear-gradient(to bottom, transparent 40%, rgba(0, 0, 0, 0.6));
+}
+
+.otro-card h3 {
+  margin: 12px 0 4px;
+  color: #fff;
+  font-size: 1rem;
+}
+
+.otro-card p {
+  margin: 0;
+  color: #b3b3b3;
+  font-size: 0.9rem;
 }

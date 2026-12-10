@@ -8,9 +8,9 @@ export default function TopBar() {
   function cambiar(evento) {
     const nuevo = evento.target.value
     if (nuevo === '') {
-      navigate('/', { replace: true })
+      navigate('/')
     } else {
-      navigate('/?q=' + encodeURIComponent(nuevo), { replace: true })
+      navigate('/?q=' + encodeURIComponent(nuevo))
     }
   }
 

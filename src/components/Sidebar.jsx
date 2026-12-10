@@ -1,5 +1,5 @@
 import { useContext } from 'react'
-import { NavLink } from 'react-router'
+import { Link } from 'react-router'
 import { MusicContext } from '../context/MusicContext.jsx'
 
 export default function Sidebar() {
@@ -23,8 +23,8 @@ export default function Sidebar() {
   return (
     <nav className="sidebar" aria-label="Principal">
       <ul>
-        <li><NavLink to="/" end>Inicio</NavLink></li>
-        <li><NavLink to="/playlists">Tus playlists</NavLink></li>
+        <li><Link to="/" end>Inicio</Link></li>
+        <li><Link to="/playlists">Tus playlists</Link></li>
       </ul>
 
       <section className="library" aria-label="Tu biblioteca">

@@ -17,7 +17,7 @@ export function MusicContextProvider(props) {
   }
 
   function agregarPlaylist(nombre, descripcion) {
-    const nueva = { id: Date.now(), nombre: nombre, descripcion: descripcion }
+    const nueva = { id: playlists.length + 1 , nombre: nombre, descripcion: descripcion }
     setPlaylists([...playlists, nueva])
   }
 
