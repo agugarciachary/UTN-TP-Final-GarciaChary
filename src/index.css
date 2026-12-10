@@ -835,3 +835,39 @@ button.quick-item {
 .recientes {
   margin-top: 32px;
 }
+
+@media (max-width: 768px) {
+  .player {
+    gap: 4px;
+    padding: 8px 16px;
+    min-height: 0;
+  }
+
+  .player-cover {
+    width: 40px;
+    height: 40px;
+  }
+
+  .player-song {
+    gap: 8px;
+  }
+
+  .player-buttons {
+    gap: 8px;
+  }
+}
+
+.otro-card {
+  padding: 12px;
+}
+
+.otro-cover {
+  padding: 8px;
+  overflow: hidden;
+}
+
+.otro-cover span {
+  font-size: 0.85rem;
+  line-height: 1.2;
+  overflow-wrap: normal;
+}
