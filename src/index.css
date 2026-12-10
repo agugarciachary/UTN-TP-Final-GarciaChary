@@ -821,3 +821,17 @@ button.otro-cover {
 button.otro-cover:hover {
   filter: brightness(1.15);
 }
+
+button.quick-item {
+  width: 100%;
+  padding: 0;
+  border: none;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.recientes {
+  margin-top: 32px;
+}

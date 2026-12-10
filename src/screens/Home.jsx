@@ -18,6 +18,28 @@ function coincide(album, texto) {
   return false
 }
 
+function crearTarjeta(item, clave, reproducir) {
+  return (
+    <div key={clave} className="otro-card">
+      <button
+        className="otro-cover"
+        style={{ backgroundColor: item.color }}
+        onClick={() =>
+          reproducir(
+            { titulo: item.titulo, duracion: item.duracion },
+            { artista: item.autor, color: item.color }
+          )
+        }
+        aria-label={`Reproducir ${item.titulo}`}
+      >
+        <span>{item.titulo}</span>
+      </button>
+      <h3>{item.titulo}</h3>
+      <p>{item.autor}</p>
+    </div>
+  )
+}
+
 export default function Home() {
   const result = useContext(MusicContext)
   const albums = result.albums
@@ -33,6 +55,27 @@ export default function Home() {
           <span className="quick-cover" style={{ backgroundColor: album.color }}></span>
           <span className="quick-title">{album.titulo}</span>
         </Link>
+      </li>
+    )
+  }
+
+  const tarjetasRecientes = []
+  for (const item of result.recientes) {
+    tarjetasRecientes.push(
+      <li key={item.titulo}>
+        <button
+          className="quick-item"
+          onClick={() =>
+            result.reproducir(
+              { titulo: item.titulo, duracion: item.duracion },
+              { artista: item.artista, color: item.color }
+            )
+          }
+          aria-label={`Reproducir ${item.titulo}`}
+        >
+          <span className="quick-cover" style={{ backgroundColor: item.color }}></span>
+          <span className="quick-title">{item.titulo}</span>
+        </button>
       </li>
     )
   }
@@ -59,53 +102,41 @@ export default function Home() {
 
   const tarjetasPodcasts = []
   for (const podcast of podcasts) {
-    tarjetasPodcasts.push(
-      <li key={podcast.id} className="otro-card">
-        <button
-          className="otro-cover"
-          style={{ backgroundColor: podcast.color }}
-          onClick={() =>
-            result.reproducir(
-              { titulo: podcast.titulo, duracion: podcast.duracion },
-              { artista: podcast.autor, color: podcast.color }
-            )
-          }
-          aria-label={`Reproducir ${podcast.titulo}`}
-        >
-          <span>{podcast.titulo}</span>
-        </button>
-        <h3>{podcast.titulo}</h3>
-        <p>{podcast.autor}</p>
-      </li>
-    )
+    tarjetasPodcasts.push(crearTarjeta(podcast, 'podcast-' + podcast.id, result.reproducir))
   }
 
   const tarjetasAudiolibros = []
   for (const libro of audiolibros) {
-    tarjetasAudiolibros.push(
-      <li key={libro.id} className="otro-card">
-        <button
-          className="otro-cover"
-          style={{ backgroundColor: libro.color }}
-          onClick={() =>
-            result.reproducir(
-              { titulo: libro.titulo, duracion: libro.duracion },
-              { artista: libro.autor, color: libro.color }
-            )
-          }
-          aria-label={`Reproducir ${libro.titulo}`}
-        >
-          <span>{libro.titulo}</span>
-        </button>
-        <h3>{libro.titulo}</h3>
-        <p>{libro.autor}</p>
-      </li>
-    )
+    tarjetasAudiolibros.push(crearTarjeta(libro, 'libro-' + libro.id, result.reproducir))
+  }
+
+  const mezcla = []
+  for (let i = 0; i < albums.length; i++) {
+    mezcla.push(<AlbumCard key={'album-' + albums[i].id} album={albums[i]} />)
+    if (i < podcasts.length) {
+      mezcla.push(crearTarjeta(podcasts[i], 'podcast-' + podcasts[i].id, result.reproducir))
+    }
+    if (i < audiolibros.length) {
+      mezcla.push(crearTarjeta(audiolibros[i], 'libro-' + audiolibros[i].id, result.reproducir))
+    }
+  }
+
+  const mezclado = filtro === 'todo' && busqueda === ''
+  let grilla = tarjetas
+  if (mezclado) {
+    grilla = mezcla
+  }
+
+  let tituloGrilla = 'Todos los álbumes'
+  if (busqueda !== '') {
+    tituloGrilla = 'Resultados'
+  } else if (filtro === 'todo') {
+    tituloGrilla = 'Para vos'
   }
 
   const verMusica = filtro === 'todo' || filtro === 'musica'
-  const verPodcasts = busqueda === '' && (filtro === 'todo' || filtro === 'podcasts')
-  const verAudiolibros = busqueda === '' && (filtro === 'todo' || filtro === 'audiolibros')
+  const verPodcasts = busqueda === '' && filtro === 'podcasts'
+  const verAudiolibros = busqueda === '' && filtro === 'audiolibros'
 
   return (
     <section className="home">
@@ -146,11 +177,18 @@ export default function Home() {
         <div>
           {busqueda === '' && <ul className="quick-grid">{accesos}</ul>}
 
-          <h2>{busqueda === '' ? 'Todos los álbumes' : 'Resultados'}</h2>
-          {tarjetas.length === 0 ? (
+          {busqueda === '' && result.recientes.length > 0 && (
+            <div className="recientes">
+              <h2>Escuchado recientemente</h2>
+              <ul className="quick-grid">{tarjetasRecientes}</ul>
+            </div>
+          )}
+
+          <h2>{tituloGrilla}</h2>
+          {grilla.length === 0 ? (
             <p>No encontramos resultados para "{busqueda}".</p>
           ) : (
-            <div className="album-grid">{tarjetas}</div>
+            <div className="album-grid">{grilla}</div>
           )}
 
           {busqueda === '' && (
@@ -169,14 +207,14 @@ export default function Home() {
       {verPodcasts && (
         <div>
           <h2>Podcasts</h2>
-          <ul className="otro-grid">{tarjetasPodcasts}</ul>
+          <div className="otro-grid">{tarjetasPodcasts}</div>
         </div>
       )}
 
       {verAudiolibros && (
         <div>
           <h2>Audiolibros</h2>
-          <ul className="otro-grid">{tarjetasAudiolibros}</ul>
+          <div className="otro-grid">{tarjetasAudiolibros}</div>
         </div>
       )}
     </section>
