@@ -18,6 +18,17 @@ function coincide(album, texto) {
   return false
 }
 
+function coincideOtro(item, texto) {
+  const buscado = texto.toLowerCase()
+  if (item.titulo.toLowerCase().includes(buscado)) {
+    return true
+  }
+  if (item.autor.toLowerCase().includes(buscado)) {
+    return true
+  }
+  return false
+}
+
 function crearTarjeta(item, clave, reproducir) {
   return (
     <div key={clave} className="otro-card">
@@ -80,11 +91,9 @@ export default function Home() {
     )
   }
 
-  const tarjetas = []
+  const tarjetasAlbumes = []
   for (const album of albums) {
-    if (coincide(album, busqueda)) {
-      tarjetas.push(<AlbumCard key={album.id} album={album} />)
-    }
+    tarjetasAlbumes.push(<AlbumCard key={'album-' + album.id} album={album} />)
   }
 
   const favoritas = []
@@ -121,24 +130,44 @@ export default function Home() {
     }
   }
 
-  const mezclado = filtro === 'todo' && busqueda === ''
-  let grilla = tarjetas
-  if (mezclado) {
-    grilla = mezcla
+  const resultados = []
+  if (busqueda !== '') {
+    if (filtro === 'todo' || filtro === 'musica') {
+      for (const album of albums) {
+        if (coincide(album, busqueda)) {
+          resultados.push(<AlbumCard key={'album-' + album.id} album={album} />)
+        }
+      }
+    }
+    if (filtro === 'todo' || filtro === 'podcasts') {
+      for (const podcast of podcasts) {
+        if (coincideOtro(podcast, busqueda)) {
+          resultados.push(crearTarjeta(podcast, 'podcast-' + podcast.id, result.reproducir))
+        }
+      }
+    }
+    if (filtro === 'todo' || filtro === 'audiolibros') {
+      for (const libro of audiolibros) {
+        if (coincideOtro(libro, busqueda)) {
+          resultados.push(crearTarjeta(libro, 'libro-' + libro.id, result.reproducir))
+        }
+      }
+    }
   }
 
-  let tituloGrilla = 'Albumes'
-  if (busqueda !== '') {
-    tituloGrilla = 'Resultados'
-  } else if (filtro === 'todo') {
+  let grilla = tarjetasAlbumes
+  let tituloGrilla = 'Todos los álbumes'
+  if (filtro === 'todo') {
+    grilla = mezcla
     tituloGrilla = 'Para vos'
   }
 
-  const verMusica = filtro === 'todo' || filtro === 'musica'
-  const verAccesos = busqueda === '' && filtro === 'todo'
-  const verRecientes = busqueda === '' && filtro === 'todo' && result.recientes.length > 0
-  const verPodcasts = busqueda === '' && filtro === 'podcasts'
-  const verAudiolibros = busqueda === '' && filtro === 'audiolibros'
+  const buscando = busqueda !== ''
+  const verMusica = !buscando && (filtro === 'todo' || filtro === 'musica')
+  const verAccesos = !buscando && filtro === 'todo'
+  const verRecientes = !buscando && filtro === 'todo' && result.recientes.length > 0
+  const verPodcasts = !buscando && filtro === 'podcasts'
+  const verAudiolibros = !buscando && filtro === 'audiolibros'
 
   return (
     <section className="home">
@@ -175,6 +204,17 @@ export default function Home() {
         </button>
       </div>
 
+      {buscando && (
+        <div>
+          <h2>Resultados</h2>
+          {resultados.length === 0 ? (
+            <p>No encontramos resultados para "{busqueda}".</p>
+          ) : (
+            <div className="album-grid">{resultados}</div>
+          )}
+        </div>
+      )}
+
       {verMusica && (
         <div>
           {verAccesos && <ul className="quick-grid">{accesos}</ul>}
@@ -187,22 +227,16 @@ export default function Home() {
           )}
 
           <h2>{tituloGrilla}</h2>
-          {grilla.length === 0 ? (
-            <p>No encontramos resultados para "{busqueda}".</p>
-          ) : (
-            <div className="album-grid">{grilla}</div>
-          )}
+          <div className="album-grid">{grilla}</div>
 
-          {busqueda === '' && (
-            <div className="favoritas">
-              <h2>Tus canciones con me gusta</h2>
-              {favoritas.length === 0 ? (
-                <p>Todavía no marcaste canciones con me gusta. Entrá a un álbum y tocá el corazón.</p>
-              ) : (
-                <ol className="song-list">{favoritas}</ol>
-              )}
-            </div>
-          )}
+          <div className="favoritas">
+            <h2>Tus canciones con me gusta</h2>
+            {favoritas.length === 0 ? (
+              <p>Todavía no marcaste canciones con me gusta. Entrá a un álbum y tocá el corazón.</p>
+            ) : (
+              <ol className="song-list">{favoritas}</ol>
+            )}
+          </div>
         </div>
       )}
 
