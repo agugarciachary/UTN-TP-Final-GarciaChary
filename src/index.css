@@ -667,3 +667,79 @@ body {
   filter: brightness(0) invert(1);
   cursor: pointer;
 }
+
+.main-content > section {
+  max-width: none;
+  margin: 0;
+}
+
+@media (min-width: 1400px) {
+  .sidebar {
+    width: 320px;
+  }
+
+  .album-grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  }
+}
+
+@media (min-width: 1800px) {
+  html {
+    font-size: 112.5%;
+  }
+}
+
+@media (min-width: 1800px) {
+  .album-grid {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  }
+}
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+  margin: 0 0 32px;
+  padding: 0;
+  list-style: none;
+}
+
+.quick-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.quick-item:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.quick-cover {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+}
+
+.quick-title {
+  padding-right: 8px;
+}
+
+.home h2 {
+  margin: 0 0 16px;
+  font-size: 1.5rem;
+}
+
+.favoritas {
+  margin-top: 32px;
+}
+
+.favoritas {
+  margin-top: 32px;
+}
