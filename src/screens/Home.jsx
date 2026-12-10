@@ -2,7 +2,6 @@ import { useContext } from 'react'
 import { useSearchParams } from 'react-router'
 import { MusicContext } from '../context/MusicContext.jsx'
 import AlbumCard from '../components/AlbumCard.jsx'
-import SearchBar from '../components/SearchBar.jsx'
 
 function coincide(album, texto) {
   const buscado = texto.toLowerCase()
@@ -21,17 +20,8 @@ export default function Home() {
   const result = useContext(MusicContext)
   const albums = result.albums
 
-  const [searchParams, setSearchParams] = useSearchParams()
+  const [searchParams] = useSearchParams()
   const busqueda = searchParams.get('q') || ''
-
-  function handleCambio(e) {
-    const valor = e.target.value
-    if (valor === '') {
-      setSearchParams({})
-    } else {
-      setSearchParams({ q: valor })
-    }
-  }
 
   const tarjetas = []
   for (const album of albums) {
@@ -43,7 +33,6 @@ export default function Home() {
   return (
     <section className="home">
       <h1>Buenas tardes</h1>
-      <SearchBar valor={busqueda} onCambio={handleCambio} />
       {tarjetas.length === 0 ? (
         <p>No encontramos resultados para "{busqueda}".</p>
       ) : (

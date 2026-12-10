@@ -6,6 +6,7 @@ export const MusicContext = createContext()
 export function MusicContextProvider(props) {
   const [likes, setLikes] = useState([])
   const [playlists, setPlaylists] = useState([])
+  const [actual, setActual] = useState(null)
 
   function toggleLike(idCancion) {
     if (likes.includes(idCancion)) {
@@ -20,12 +21,23 @@ export function MusicContextProvider(props) {
     setPlaylists([...playlists, nueva])
   }
 
+  function reproducir(cancion, album) {
+  setActual({
+    titulo: cancion.titulo,
+    artista: album.artista,
+    color: album.color,
+    duracion: cancion.duracion,
+  })
+}
+
   const providerValues = {
     albums: albums,
     likes: likes,
     playlists: playlists,
     toggleLike: toggleLike,
     agregarPlaylist: agregarPlaylist,
+    actual: actual,
+    reproducir: reproducir,
   }
 
   return (

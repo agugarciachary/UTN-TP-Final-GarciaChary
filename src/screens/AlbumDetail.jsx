@@ -26,7 +26,7 @@ export default function AlbumDetail() {
   const filas = []
   let numero = 1
   for (const cancion of album.canciones) {
-    filas.push(<SongRow key={cancion.id} cancion={cancion} numero={numero} />)
+    filas.push(<SongRow key={cancion.id} cancion={cancion} album={album} numero={numero} />)
     numero = numero + 1
   }
 

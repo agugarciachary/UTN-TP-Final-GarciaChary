@@ -9,7 +9,14 @@ export default function SongRow(props) {
   return (
     <li className="song-row">
       <span className="song-number">{props.numero}</span>
-      <span className="song-title">{cancion.titulo}</span>
+      <button
+        type="button"
+        className="song-title song-play"
+        onClick={() => result.reproducir(cancion, props.album)}
+        aria-label={`Reproducir ${cancion.titulo}`}
+      >
+        {cancion.titulo}
+      </button>
       <button
         type="button"
         className="like-button"
