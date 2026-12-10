@@ -127,7 +127,7 @@ export default function Home() {
     grilla = mezcla
   }
 
-  let tituloGrilla = 'Todos los álbumes'
+  let tituloGrilla = 'Albumes'
   if (busqueda !== '') {
     tituloGrilla = 'Resultados'
   } else if (filtro === 'todo') {
@@ -135,6 +135,8 @@ export default function Home() {
   }
 
   const verMusica = filtro === 'todo' || filtro === 'musica'
+  const verAccesos = busqueda === '' && filtro === 'todo'
+  const verRecientes = busqueda === '' && filtro === 'todo' && result.recientes.length > 0
   const verPodcasts = busqueda === '' && filtro === 'podcasts'
   const verAudiolibros = busqueda === '' && filtro === 'audiolibros'
 
@@ -175,9 +177,9 @@ export default function Home() {
 
       {verMusica && (
         <div>
-          {busqueda === '' && <ul className="quick-grid">{accesos}</ul>}
+          {verAccesos && <ul className="quick-grid">{accesos}</ul>}
 
-          {busqueda === '' && result.recientes.length > 0 && (
+          {verRecientes && (
             <div className="recientes">
               <h2>Escuchado recientemente</h2>
               <ul className="quick-grid">{tarjetasRecientes}</ul>
