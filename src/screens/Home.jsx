@@ -61,9 +61,19 @@ export default function Home() {
   for (const podcast of podcasts) {
     tarjetasPodcasts.push(
       <li key={podcast.id} className="otro-card">
-        <div className="otro-cover" style={{ backgroundColor: podcast.color }}>
+        <button
+          className="otro-cover"
+          style={{ backgroundColor: podcast.color }}
+          onClick={() =>
+            result.reproducir(
+              { titulo: podcast.titulo, duracion: podcast.duracion },
+              { artista: podcast.autor, color: podcast.color }
+            )
+          }
+          aria-label={`Reproducir ${podcast.titulo}`}
+        >
           <span>{podcast.titulo}</span>
-        </div>
+        </button>
         <h3>{podcast.titulo}</h3>
         <p>{podcast.autor}</p>
       </li>
@@ -74,9 +84,19 @@ export default function Home() {
   for (const libro of audiolibros) {
     tarjetasAudiolibros.push(
       <li key={libro.id} className="otro-card">
-        <div className="otro-cover" style={{ backgroundColor: libro.color }}>
+        <button
+          className="otro-cover"
+          style={{ backgroundColor: libro.color }}
+          onClick={() =>
+            result.reproducir(
+              { titulo: libro.titulo, duracion: libro.duracion },
+              { artista: libro.autor, color: libro.color }
+            )
+          }
+          aria-label={`Reproducir ${libro.titulo}`}
+        >
           <span>{libro.titulo}</span>
-        </div>
+        </button>
         <h3>{libro.titulo}</h3>
         <p>{libro.autor}</p>
       </li>

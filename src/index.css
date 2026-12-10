@@ -808,3 +808,16 @@ body {
   color: #b3b3b3;
   font-size: 0.9rem;
 }
+
+button.otro-cover {
+  width: 100%;
+  border: none;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+button.otro-cover:hover {
+  filter: brightness(1.15);
+}
