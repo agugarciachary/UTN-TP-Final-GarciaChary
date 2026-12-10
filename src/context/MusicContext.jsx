@@ -9,6 +9,7 @@ export function MusicContextProvider(props) {
   const [playlists, setPlaylists] = useState([])
   const [actual, setActual] = useState(null)
   const [recientes, setRecientes] = useState([])
+  const [sonando, setSonando] = useState(false)
 
   function toggleLike(idCancion) {
     if (likes.includes(idCancion)) {
@@ -34,10 +35,17 @@ export function MusicContextProvider(props) {
       duracion: cancion.duracion,
     }
     setActual(nueva)
+    setSonando(true)
     const sinRepetir = recientes.filter(function (item) {
       return item.titulo !== nueva.titulo
     })
     setRecientes([nueva, ...sinRepetir].slice(0, 6))
+  }
+
+  function alternarPlay() {
+    if (actual !== null) {
+      setSonando(!sonando)
+    }
   }
 
   const providerValues = {
@@ -49,6 +57,8 @@ export function MusicContextProvider(props) {
     agregarPlaylist: agregarPlaylist,
     actual: actual,
     reproducir: reproducir,
+    sonando: sonando,
+    alternarPlay: alternarPlay,
   }
 
   return (

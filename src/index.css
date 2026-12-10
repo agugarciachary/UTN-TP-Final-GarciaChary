@@ -905,3 +905,66 @@ button.quick-item {
   font-weight: inherit;
   text-decoration: none;
 }
+.reproduciendo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.reproduciendo-portada {
+  width: min(320px, 80%);
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: flex-end;
+  padding: 16px;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-align: left;
+  background-image: linear-gradient(to bottom, transparent 40%, rgba(0, 0, 0, 0.6));
+}
+
+.reproduciendo-artista {
+  margin: 0;
+  color: #b3b3b3;
+  font-size: 1.1rem;
+}
+
+.reproduciendo-duracion {
+  margin: 0;
+  color: #b3b3b3;
+}
+
+.player a.player-song {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.reproduciendo {
+  gap: 4px;
+}
+
+.reproduciendo-portada {
+  width: min(240px, 60%);
+  padding: 12px;
+  font-size: 1.1rem;
+}
+
+.reproduciendo h1 {
+  margin: 12px 0 0;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+}
+
+.reproduciendo-artista {
+  font-size: 1rem;
+}
+
+.reproduciendo .player-play {
+  margin-top: 8px;
+}
